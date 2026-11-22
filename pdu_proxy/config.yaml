@@ -1,0 +1,31 @@
+name: PDU Proxy
+version: "0.3.0"
+slug: pdu_proxy
+description: Transparent TCP logging proxy for the Seresco/DAS pool dehumidifier (PDU) cloud reports - forwards to the Seresco server and logs every chunk (hex) to /share/pdu_proxy and MQTT
+url: https://github.com/reedr/ha-addons/tree/main/pdu_proxy
+arch:
+  - amd64
+  - aarch64
+init: false
+startup: services
+boot: auto
+host_network: true
+hassio_api: true
+services:
+  - mqtt:want
+map:
+  - share:rw
+options:
+  listen_port: 1030
+  upstream_host: 54.208.1.11
+  upstream_port: 1030
+  mqtt_topic: pdu_proxy
+  keep_days: 14
+  unit_names: "21051829=Pool PDU 1,21051830=Pool PDU 2"
+schema:
+  listen_port: port
+  upstream_host: str
+  upstream_port: port
+  mqtt_topic: str
+  keep_days: int(1,365)
+  unit_names: str?
